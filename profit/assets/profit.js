@@ -18,9 +18,14 @@
     return den >= 0 ? null : b / den;
   }
   window.PROFITX = { unit: unit, solve: solve };
+  function rate(id) {   /* audit 3 Dec 2026: a GST rate above 40% or below 0 is a typing mistake; put the field back in range */
+    var x = v(id), e = document.getElementById(id);
+    if (x > 40 || x < 0) { x = x > 40 ? 40 : 0; if (e) e.value = x; }
+    return x;
+  }
   function read(p) {
-    return { cost: v(p + 'cost'), price: v(p + 'price'), inc: B.s(p + 'inc') === '1' ? 1 : 0, gst: v(p + 'gst'), comm: v(p + 'comm'), fixed: v(p + 'fixed'), ship: v(p + 'ship'), other: v(p + 'other'),
-      base: B.s(p + 'base') || 'ex', pack: v(p + 'pack'), ads: v(p + 'ads'), fgst: v(p + 'fgst'), fitc: B.s(p + 'fitc') === '1' ? 1 : 0, ret: v(p + 'ret'), retloss: v(p + 'retloss') };
+    return { cost: Math.max(v(p + 'cost'), 0), price: v(p + 'price'), inc: B.s(p + 'inc') === '1' ? 1 : 0, gst: rate(p + 'gst'), comm: v(p + 'comm'), fixed: v(p + 'fixed'), ship: v(p + 'ship'), other: v(p + 'other'),
+      base: B.s(p + 'base') || 'ex', pack: v(p + 'pack'), ads: v(p + 'ads'), fgst: rate(p + 'fgst'), fitc: B.s(p + 'fitc') === '1' ? 1 : 0, ret: v(p + 'ret'), retloss: v(p + 'retloss') };
   }
   function out(el, html, copy) {
     el.hidden = false; el.className = 'result';
